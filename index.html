@@ -70,7 +70,17 @@ th.n,td.n{text-align:right}
 .star{color:var(--gold)}
 .lk{white-space:nowrap;text-underline-offset:3px}
 .empty{padding:32px 0;text-align:center;color:var(--mute)}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:block}.stack thead tr{display:flex;flex-wrap:wrap;gap:4px 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}.stack th{border:0;padding:0}.stack th:last-child{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute)}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}.stack td.n{text-align:start}}
+.mo{display:none}
+@media(max-width:600px){
+.bar{position:static}.chip{padding:0 11px}.ctl{gap:8px}
+.stack thead{display:block}.stack thead tr{display:flex;max-width:100%;gap:4px 16px;overflow-x:auto;padding-bottom:8px;border-bottom:1px solid var(--rule)}.stack th{border:0;padding:0;flex:none}.stack th:last-child{display:none}
+.stack tbody tr{display:grid;grid-template-columns:auto auto 1fr;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.stack td{border:0;padding:0}
+.stack,.stack tbody{display:block;width:100%}
+.stack .c-nm{grid-area:1/1/2/3}.stack .c-rt{grid-area:1/3;justify-self:end;font-size:16px}
+.stack .c-cu{display:none}.mo{display:inline}
+.stack .c-pr{grid-area:2/1}.stack .c-rv{grid-area:2/2;text-align:start;color:var(--mute);font-size:14px}.stack .c-mn{grid-area:2/3;justify-self:end}
+}
 </style>
 <main class="band"><div class="wrap">
   <table class="stack">
@@ -143,12 +153,12 @@ const render=()=>{
   L.sort((a,b)=>{const x=v(a),y=v(b);const c=typeof x==="string"?x.localeCompare(y):x-y;return c*st.dir||b.rt-a.rt||b.rv-a.rv});
   head();
   $("tb").innerHTML=L.map(d=>`<tr>
-<td><a class="nm" href="${esc(gm(d))}" target="_blank" rel="noopener">${esc(d.n)}</a><div class="sub">${esc(d.ar)}</div></td>
-<td data-l="Cuisine">${esc(d.cu)}</td>
-<td class="pz" data-l="Price per person">${price(d)}</td>
-<td class="n rt" data-l="Rating"><span class="star" aria-hidden="true">★</span> ${d.rt.toFixed(1)}</td>
-<td class="n rt" data-l="Reviews">${d.rv.toLocaleString("en-US")}</td>
-<td data-l="Menu"><a class="lk" href="${esc(d.url)}" target="_blank" rel="noopener">${d.site?"Website":"Menu"}</a></td>
+<td class="c-nm"><a class="nm" href="${esc(gm(d))}" target="_blank" rel="noopener">${esc(d.n)}</a><div class="sub">${esc(d.ar)}<span class="mo"> · ${esc(d.cu)}</span></div></td>
+<td class="c-cu">${esc(d.cu)}</td>
+<td class="pz c-pr">${price(d)}</td>
+<td class="n rt c-rt"><span class="star" aria-hidden="true">★</span> ${d.rt.toFixed(1)}</td>
+<td class="n rt c-rv">${d.rv.toLocaleString("en-US")}<span class="mo"> reviews</span></td>
+<td class="c-mn"><a class="lk" href="${esc(d.url)}" target="_blank" rel="noopener">${d.site?"Website":"Menu"}</a></td>
 </tr>`).join("");
   $("em").hidden=L.length>0;
   $("ct").textContent=`${L.length} of ${D.length}`;
