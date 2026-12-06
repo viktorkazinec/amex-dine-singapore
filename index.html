@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amex Dine Abroad Singapore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: plain, terse, useful.
+   IDEA: the index page of a printed dining guide.
+   PICTURE: the filterable list itself.
+   COLOUR and TYPE: white ground, deep ink, one red accent. Instrument Serif names, Inter text.
+   LAYOUT: title, sticky filter bar, ruled table that stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#16181b,#eceae6);--mute:light-dark(#5d6168,#a3a7ad);--rule:light-dark(#e3e3e0,#2a2d31);--soft:light-dark(#f5f4f1,#1a1d20);--red:light-dark(#c8102e,#ff5a6e);--gold:light-dark(#9a6b00,#e2b24a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:12px}
+h1{font:400 clamp(32px,5vw,44px)/1.05 "Instrument Serif",Georgia,serif;margin:0 0 6px}
+.lede{color:var(--mute);margin:0}
+.note{font:400 22px/1.3 "Instrument Serif",Georgia,serif;margin:0 0 6px;max-width:60ch}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Amex Dine Abroad: Singapore</h1>
+  <p class="note">Eva, this guide is for you. Enjoy Singapore, try something new, and let Amex pay part of dinner.</p>
+  <p class="lede">The credit is £100, about S$171.</p>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule);padding:10px max(5vw,16px)}
+.ctl{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ctl select{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--rule);border-radius:8px;height:44px;padding:0 12px}
+.chip{font:inherit;font-size:14px;height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.reset{font:inherit;font-size:14px;height:44px;padding:0 8px;background:none;border:0;color:var(--red);cursor:pointer;text-decoration:underline}
+.ctl :focus-visible,.reset:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.count{margin-left:auto;font-size:13px;color:var(--mute)}
+</style>
+<div class="bar" role="search"><div class="ctl">
+  <select id="cu" aria-label="Cuisine"></select>
+  <div id="pr" role="group" aria-label="Price"></div>
+  <div id="mr" role="group" aria-label="Rating"></div>
+  <button class="reset" id="rs" type="button">Reset</button>
+  <span class="count" id="ct" aria-live="polite"></span>
+</div></div>
+
+<style>
+main.band{padding-top:4px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:500;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th.n,td.n{text-align:right}
+.sb{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:32px;white-space:nowrap}
+.sb[data-on]{color:var(--ink);font-weight:600}
+.sb:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.nm{font:400 21px/1.15 "Instrument Serif",Georgia,serif;text-decoration:none}
+.nm:hover{text-decoration:underline}
+.sub{font-size:13px;color:var(--mute)}
+.pz,.rt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.star{color:var(--gold)}
+.lk{white-space:nowrap;text-underline-offset:3px}
+.empty{padding:32px 0;text-align:center;color:var(--mute)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:block}.stack thead tr{display:flex;flex-wrap:wrap;gap:4px 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}.stack th{border:0;padding:0}.stack th:last-child{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute)}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}.stack td.n{text-align:start}}
+</style>
+<main class="band"><div class="wrap">
+  <table class="stack">
+    <thead><tr id="hd"></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <p class="empty" id="em" hidden>No match.</p>
+</div></main>
+
+<footer class="band sub" style="padding-top:0"><div class="wrap">Source: Google Maps and Amex, 6 Dec 2026. Check the Amex list before you book.</div></footer>
+
+<script>
+{
+const R=1.71;
+const D=[
+["Pangium","ChIJZ8bHbNAb2jEROKgwVHYF89A","Botanic Gardens","Singaporean",4.8,163,100,null,"https://www.restaurantpangium.sg/about"],
+["Restaurant Born","ChIJEbQ9xpYZ2jERyBrI8a2FtEY","Tanjong Pagar","Modern",4.6,207,100,null,"https://restaurantborn.com/menu/"],
+["Restaurant Fiz","ChIJJ8s24l8Z2jERmHd_s9Vxa1s","Tanjong Pagar","Singaporean",4.9,407,100,null,"https://www.restaurantfiz.sg/menus"],
+["Restaurant Labyrinth","ChIJj99Fo3IZ2jERFIUg_m-VhO8","Esplanade","Singaporean",4.5,605,100,null,"https://www.restaurantlabyrinth.com/",1],
+["Shinji by Kanesaka","ChIJo8XdDIsZ2jERghtpkkSHTXc","Tanglin","Japanese",4.6,372,100,null,"https://www.shinjibykanesaka.com/",1],
+["Shisen Hanten","ChIJ8UdydJEZ2jER67QvNxywrqQ","Orchard","Chinese",4.8,3023,100,null,"http://www.shisenhanten.com.sg/menu-2/"],
+["Somma","ChIJgQ9JtbEZ2jERnXxDl-k6EaU","River Valley","Italian",4.6,234,100,null,"https://www.somma.world/",1],
+["Sospiri","ChIJK_76NzQZ2jERKWUjpJhq3vE","Marina Bay","Italian",4.6,776,100,null,"https://www.sospiri.sg/",1],
+["Summer Pavilion","ChIJhyAGsKkZ2jERMy2EGAnyv4k","Marina Centre","Chinese",4.6,907,100,null,"https://www.summerpavilion.com.sg/menu"],
+["The Coconut Club","ChIJ2Tc3MA0Z2jERXkN6MsVZXZc","Bugis","Singaporean",4.2,3193,20,40,"https://www.thecoconutclub.sg/menu"],
+["Tiffin Room","ChIJV_3JfrQZ2jERyG9vbfraZTQ","City Hall","Indian",4.4,722,100,null,"https://www.menumodo.com/app.php/viewer/client_outlet/A5E1_R004?lang=en"],
+["VUE","ChIJ84e5vlgZ2jERxJQeoaRAQaQ","Marina Bay","European",4.7,1739,100,null,"https://www.vue.com.sg/menu"],
+["Whole Earth","ChIJ01wV1WwZ2jERSk88-PrWNFE","Tanjong Pagar","Vegetarian",4.4,1492,30,60,"https://www.wholeearth.com.sg/menu.php"],
+["Zén","ChIJpxlhJpkZ2jER7gzIjfgz8co","Tanjong Pagar","Modern",4.5,414,100,null,"http://www.restaurantzen.com/",1],
+["yì by Jereme Leung","ChIJTzm-susZ2jERdQbUkgwT1pY","City Hall","Chinese",4.5,872,100,null,"https://www.menumodo.com/app.php/viewer/client_outlet/A5E1_R002?lang=en"],
+["Araya","ChIJZXWDPcYZ2jERTnbzNEZ_hDE","Tanjong Pagar","South American",4.4,206,100,null,"https://www.sevenrooms.com/experiences/araya"],
+["Boon Tong Kee","ChIJ7wTBRt8Z2jERQO-YNjVAXyI","Balestier","Chinese",4.2,2787,20,30,"http://boontongkee.com.sg/",1],
+["Brasserie Astoria","ChIJz467uSEZ2jERd6bgM7zCILo","Civic District","European",4.4,411,100,null,"https://www.brasserieastoria.sg/menu/a-la-carte/"],
+["Candlenut","ChIJ5ySHC3IZ2jERu-xiMMTjAVE","Dempsey","Singaporean",4.4,2112,100,null,"https://www.comoepicurean.com/restaurants/candlenut/",1],
+["Claudine","ChIJ-zvlIDQZ2jERQmjhYTdSKMg","Dempsey","French",4.5,863,100,null,"https://www.claudinerestaurant.com/menu"],
+["Cloudstreet","ChIJox0yPU8Z2jERHKePRm932o0","Telok Ayer","Modern",4.7,415,100,null,"http://cloudstreet.com.sg/",1],
+["Fico","ChIJ04fGxckj2jERlkiNn_xBbbM","East Coast","Italian",4.5,3296,null,null,"https://linktr.ee/ficomasseria"],
+["Garibaldi","ChIJjeS1cqUZ2jERG8Hwz6rwZ3w","Bugis","Italian",4.5,1255,100,null,"https://www.garibaldi.com.sg/menus"],
+["Gunther's","ChIJ0Wkqc6UZ2jERmam6mzVinfg","Bugis","French",4.5,391,100,null,"https://www.gunthers.com.sg/menu"],
+["Hamamoto","ChIJL0GR3AIZ2jER0yJEIL0jQGE","Tanjong Pagar","Japanese",4.8,126,100,null,"http://hamamoto.com.sg/",1],
+["Iggy's","ChIJFQYC8YwZ2jERaWLMF9m1AqM","Orchard","European",4.3,238,100,null,"https://www.iggys.com.sg/menu/"],
+["JAAN","ChIJZ9ocfqYZ2jERwF5WxOIqsLw","City Hall","European",4.6,766,100,null,"https://www.menumodo.com/app.php/viewer/client_outlet/A5D3_R003?lang=en"],
+["Kotuwa","ChIJzRZB96IZ2jERED_QuYwPN8Q","River Valley","Sri Lankan",4.4,851,50,100,"https://kotuwa.com.sg/wp-content/uploads/2024/05/Kotuwa-Menus.pdf"],
+["Lei Garden","ChIJNfw8b6QZ2jERDj-WK2kAsPw","City Hall","Chinese",4.2,1190,100,null,"https://leigarden.hk/branch/chijimes-branch/",1],
+["Luke's","ChIJ-bpG_AwZ2jERskkgk4_Fwr8","Telok Ayer","Steakhouse",4.5,615,100,null,"http://lukes.com.sg/",1],
+["Marguerite","ChIJa3HUZmgZ2jERrWFEDnAu24o","Gardens by the Bay","European",4.6,259,100,null,"https://marguerite.com.sg/menu/"],
+["Nouri","ChIJq9pPbw0Z2jERqnm8RBMSAjY","Telok Ayer","Modern",4.6,473,null,null,"https://nouri.com.sg/restaurant-menu/"],
+["Odette","ChIJbUjtT6cZ2jERJOB8kHFKljI","Civic District","French",4.7,1536,100,null,"https://odetterestaurant.com/",1]
+].map(r=>({n:r[0],id:r[1],ar:r[2],cu:r[3],rt:r[4],rv:r[5],lo:r[6],hi:r[7],url:r[8],site:!!r[9]}));
+const P=[["all","All prices"],["low","Under S$100"],["high","S$100+"]];
+const M=[["0","All ratings"],["3","3+"],["4","4+"],["4.5","4.5+"]];
+const COLS=[["n","Restaurant",1],["cu","Cuisine",1],["lo","Price per person",1],["rt","Rating",-1,"n"],["rv","Reviews",-1,"n"],["","Menu"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gm=d=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.n+" Singapore")+"&query_place_id="+d.id;
+const gbp=v=>Math.round(v/R);
+const price=d=>d.lo==null?'<span class="sub">Not listed</span>':d.hi==null?`S$${d.lo}+ <span class="sub">(£${gbp(d.lo)}+)</span>`:`S$${d.lo}–${d.hi} <span class="sub">(£${gbp(d.lo)}–${gbp(d.hi)})</span>`;
+const $=id=>document.getElementById(id);
+$("cu").innerHTML='<option value="">All cuisines</option>'+[...new Set(D.map(d=>d.cu))].sort().map(c=>`<option>${esc(c)}</option>`).join("");
+const DEF={cu:"",pr:"all",mr:"0",so:"rt",dir:-1};
+let st={...DEF};
+try{const s=JSON.parse(localStorage.getItem("sgdine3")||"null");if(s)st={...st,...s}}catch(e){}
+const chipset=(id,list,key)=>{$(id).innerHTML=list.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st[key]===k}">${l}</button>`).join(" ")};
+const chips=()=>{chipset("pr",P,"pr");chipset("mr",M,"mr")};
+const head=()=>{$("hd").innerHTML=COLS.map(([k,l,d,c])=>{const on=k&&st.so===k;return `<th class="${c||""}" ${on?`aria-sort="${st.dir>0?"ascending":"descending"}"`:""}>${k?`<button type="button" class="sb" data-s="${k}" ${on?"data-on":""}>${l}${on?(st.dir>0?" ▲":" ▼"):""}</button>`:l}</th>`}).join("")};
+const sync=()=>{$("cu").value=st.cu;chips();head()};
+const render=()=>{
+  try{localStorage.setItem("sgdine3",JSON.stringify(st))}catch(e){}
+  const L=D.filter(d=>(!st.cu||d.cu===st.cu)&&(st.pr==="all"||(st.pr==="high"?d.lo>=100:d.lo!=null&&d.lo<100))&&d.rt>=+st.mr);
+  const k=st.so,v=d=>k==="lo"?(d.lo??(st.dir>0?1e9:-1)):d[k];
+  L.sort((a,b)=>{const x=v(a),y=v(b);const c=typeof x==="string"?x.localeCompare(y):x-y;return c*st.dir||b.rt-a.rt||b.rv-a.rv});
+  head();
+  $("tb").innerHTML=L.map(d=>`<tr>
+<td><a class="nm" href="${esc(gm(d))}" target="_blank" rel="noopener">${esc(d.n)}</a><div class="sub">${esc(d.ar)}</div></td>
+<td data-l="Cuisine">${esc(d.cu)}</td>
+<td class="pz" data-l="Price per person">${price(d)}</td>
+<td class="n rt" data-l="Rating"><span class="star" aria-hidden="true">★</span> ${d.rt.toFixed(1)}</td>
+<td class="n rt" data-l="Reviews">${d.rv.toLocaleString("en-US")}</td>
+<td data-l="Menu"><a class="lk" href="${esc(d.url)}" target="_blank" rel="noopener">${d.site?"Website":"Menu"}</a></td>
+</tr>`).join("");
+  $("em").hidden=L.length>0;
+  $("ct").textContent=`${L.length} of ${D.length}`;
+};
+$("cu").addEventListener("change",e=>{st.cu=e.target.value;render()});
+for(const id of ["pr","mr"])$(id).addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st[id]=b.dataset.k;chips();render()});
+$("hd").addEventListener("click",e=>{const b=e.target.closest(".sb");if(!b)return;const k=b.dataset.s;if(st.so===k)st.dir=-st.dir;else{st.so=k;st.dir=COLS.find(c=>c[0]===k)[2]}render()});
+$("rs").addEventListener("click",()=>{st={...DEF};sync();render()});
+sync();render();
+}
+</script>
+</body>
+</html>
